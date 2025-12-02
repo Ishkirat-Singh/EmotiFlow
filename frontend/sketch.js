@@ -8,6 +8,7 @@ const SEND_INTERVAL = 200; // ms
 // Art variables
 let particles = [];
 let hueVal = 0;
+let pg;
 
 function setup() {
     let canvas = createCanvas(windowWidth, windowHeight);
@@ -17,6 +18,7 @@ function setup() {
     video = createCapture(VIDEO);
     video.size(320, 240);
     video.hide();
+    pg = createGraphics(320, 240);
 
     // Setup WebSocket
     connectWebSocket();
@@ -51,7 +53,8 @@ function connectWebSocket() {
 function draw() {
     // Send frame to backend
     if (socket && socket.readyState === WebSocket.OPEN && millis() - lastSentTime > SEND_INTERVAL) {
-        let base64 = video.canvas.toDataURL('image/jpeg', 0.5);
+        pg.image(video, 0, 0, 320, 240);
+        let base64 = pg.canvas.toDataURL('image/jpeg', 0.5);
         socket.send(base64);
         lastSentTime = millis();
     }
