@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+fer
+opencv-python
+python-multipart
+websockets
